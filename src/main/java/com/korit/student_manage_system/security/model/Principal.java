@@ -1,0 +1,34 @@
+package com.korit.student_manage_system.security.model;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.korit.student_manage_system.entity.StudentClass;
+import com.korit.student_manage_system.entity.StudentJournal;
+import com.korit.student_manage_system.entity.UserRole;
+import lombok.Builder;
+import lombok.Data;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
+
+import java.util.Collection;
+import java.util.List;
+import java.util.stream.Collectors;
+
+@Data
+@Builder
+public class Principal implements UserDetails {
+    private Integer userId;
+    private String username;
+    @JsonIgnore
+    private String password;
+
+    private List<UserRole> userRoleList;
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        System.out.println("Principal : getAuthorities");
+        return userRoleList.stream()
+                .map(userRole -> new SimpleGrantedAuthority(userRole.getRole().getRoleName()))
+                .collect(Collectors.toList());
+    }
+}

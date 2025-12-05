@@ -1,0 +1,45 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.korit.student_manage_system.mapper.ClassMapper">
+    <resultMap id="ClassMap" type="com.korit.student_manage_system.entity.Class">
+        <id property="classId" column="cls_id"/>
+        <result property="classname" column="cls_name"/>
+        <result property="classDescription" column="cls_dscpt"/>
+    </resultMap>
+    <insert id="addClass" useGeneratedKeys="true" keyProperty="classId">
+        insert into
+            cls_tb
+        values
+            (0, #{classname}, #{classDescription});
+    </insert>
+    <select id="findAll" resultMap="ClassMap">
+        select
+            *
+        from
+            cls_tb
+    </select>
+    <select id="findById" resultMap="ClassMap">
+        select
+            *
+        from
+            cls_tb
+        where
+            cls_id = #{classId};
+    </select>
+    <select id="findByClassname" resultMap="ClassMap">
+        select
+            *
+        from
+            cls_tb
+        where
+            cls_name = #{classname};
+    </select>
+    <delete id="removeClass">
+        delete from
+            cls_tb
+        where
+            cls_id = #{classId};
+    </delete>
+</mapper>

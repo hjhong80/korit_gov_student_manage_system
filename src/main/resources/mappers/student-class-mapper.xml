@@ -1,0 +1,49 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.korit.student_manage_system.mapper.StudentClassMapper">
+    <resultMap id="StudentClassMap" type="com.korit.student_manage_system.entity.StudentClass">
+        <id property="studentClassId" column="stdt_cls_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="classId" column="cls_id"/>
+        <result property="createDt" column="create_dt"/>
+        <result property="updateDt" column="update_Dt"/>
+        <association property="_class" resultMap="ClassMap"/>
+    </resultMap>
+    <resultMap id="ClassMap" type="com.korit.student_manage_system.entity.Class">
+        <id property="classId" column="cls_id"/>
+        <result property="classname" column="cls_name"/>
+        <result property="classDescription" column="cls_dscpt"/>
+    </resultMap>
+    <insert id="joinClass" useGeneratedKeys="true" keyProperty="studentClassId">
+        insert into
+            stdt_cls_tb
+        values
+            (0, #{userId}, #{classId}, now(), null);
+    </insert>
+    <select id="findByUserId" resultMap="StudentClassMap">
+        select
+            sct.stdt_cls_id,
+            sct.user_id,
+            sct.cls_id,
+            sct.create_dt,
+            sct.update_dt,
+
+            ct.cls_id,
+            ct.cls_name,
+            ct.cls_dscpt
+        from
+            stdt_cls_tb as sct
+        join
+            cls_tb as ct on (ct.cls_id = sct.cls_id)
+        where
+            sct.user_id = #{userId};
+    </select>
+    <delete id="cancelClass">
+        delete from
+            stdt_cls_id
+        where
+            user_id = #{userId};
+    </delete>
+</mapper>

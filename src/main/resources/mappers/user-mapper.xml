@@ -1,0 +1,220 @@
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.korit.student_manage_system.mapper.UserMapper">
+    <resultMap type="com.korit.student_manage_system.entity.User" id="UserMap">
+        <id property="userId" column="user_id"/>
+        <result property="username" column="username"/>
+        <result property="password" column="password"/>
+        <result property="createDt" column="create_dt"/>
+        <result property="updateDt" column="update_dt"/>
+        <collection property="userRoleList" resultMap="UserRoleMap"/>
+        <collection property="studentJournalList" resultMap="StudentJournalMap"/>
+        <collection property="studentClassList" resultMap="StudentClassMap"/>
+    </resultMap>
+    <resultMap id="UserRoleMap" type="com.korit.student_manage_system.entity.UserRole">
+        <id property="userRoleId" column="user_role_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="roleId" column="role_id"/>
+        <result property="createDt" column="create_dt"/>
+        <result property="updateDt" column="update_dt"/>
+        <association property="role" resultMap="RoleMap"/>
+    </resultMap>
+    <resultMap id="RoleMap" type="com.korit.student_manage_system.entity.Role">
+        <id property="roleId" column="role_id"/>
+        <result property="roleName" column="role_name"/>
+        <result property="roleNameKor" column="role_name_kor"/>
+    </resultMap>
+    <resultMap id="StudentJournalMap" type="com.korit.student_manage_system.entity.StudentJournal">
+        <id property="studentJournalId" column="stdt_jrnl_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="journalContent" column="jrnl_content"/>
+        <result property="createDt" column="create_dt"/>
+        <result property="updateDt" column="update_dt"/>
+    </resultMap>
+    <resultMap id="StudentClassMap" type="com.korit.student_manage_system.entity.StudentClass">
+        <id property="studentClassId" column="stdt_cls_id"/>
+        <result property="userId" column="user_id"/>
+        <result property="classId" column="class_id"/>
+        <result property="createDt" column="create_dt"/>
+        <result property="updateDt" column="update_dt"/>
+        <association property="_class" resultMap="ClassMap"/>
+    </resultMap>
+    <resultMap id="ClassMap" type="com.korit.student_manage_system.entity.Class">
+        <id property="classId" column="cls_id"/>
+        <result property="classname" column="cls_name"/>
+        <result property="classDescription" column="cls_dscpt"/>
+    </resultMap>
+    <insert id="addUser" useGeneratedKeys="true" keyProperty="userId">
+        insert into
+            user_tb
+        values
+            (0, #{username}, #{password}, #{age}, now(), null);
+    </insert>
+    <select id="findById" resultMap="UserMap">
+        select
+            ut.user_id,
+            ut.username,
+            ut.password,
+            ut.age,
+            ut.create_dt,
+            ut.update_dt,
+
+            urt.user_role_id,
+            urt.user_id,
+            urt.role_id,
+            urt.create_dt,
+            urt.create_dt,
+
+            rt.role_id,
+            rt.role_name,
+            rt.role_name_kor,
+
+            sjt.stdt_jrnl_id,
+            sjt.user_id,
+            sjt.jrnl_content,
+            sjt.create_dt,
+            sjt.update_dt,
+
+            sct.stdt_cls_id,
+            sct.user_id,
+            sct.cls_id,
+            sct.create_dt,
+            sct.update_dt,
+
+            ct.cls_id,
+            ct.cls_name,
+            ct.cls_dscpt
+        from
+            user_tb as ut
+
+        left outer join
+            user_role_tb as urt on (urt.user_id = ut.user_id)
+        left outer join
+            role_tb as rt on (rt.role_id = urt.role_id)
+        left outer join
+            stdt_jrnl_tb as sjt on (sjt.user_id = ut.user_id)
+        left outer join
+            stdt_cls_tb as sct on (sct.user_id = ut.user_id)
+        left outer join
+            cls_tb as ct on (ct.cls_id = sct.cls_id)
+
+        where
+            ut.user_id = #{userId};
+    </select>
+    <select id="findByUsername" resultMap="UserMap">
+        select
+            ut.user_id,
+            ut.username,
+            ut.password,
+            ut.age,
+            ut.create_dt,
+            ut.update_dt,
+
+            urt.user_role_id,
+            urt.user_id,
+            urt.role_id,
+            urt.create_dt,
+            urt.create_dt,
+
+            rt.role_id,
+            rt.role_name,
+            rt.role_name_kor,
+
+            sjt.stdt_jrnl_id,
+            sjt.user_id,
+            sjt.jrnl_content,
+            sjt.create_dt,
+            sjt.update_dt,
+
+            sct.stdt_cls_id,
+            sct.user_id,
+            sct.cls_id,
+            sct.create_dt,
+            sct.update_dt,
+
+            ct.cls_id,
+            ct.cls_name,
+            ct.cls_dscpt
+        from
+            user_tb as ut
+
+        left outer join
+            user_role_tb as urt on (urt.user_id = ut.user_id)
+        left outer join
+            role_tb as rt on (rt.role_id = urt.role_id)
+        left outer join
+            stdt_jrnl_tb as sjt on (sjt.user_id = ut.user_id)
+        left outer join
+            stdt_cls_tb as sct on (sct.user_id = ut.user_id)
+        left outer join
+            cls_tb as ct on (ct.cls_id = sct.cls_id)
+
+        where
+            ut.username = #{username};
+    </select>
+    <select id="findAll" resultMap="UserMap">
+        select
+            ut.user_id,
+            ut.username,
+            ut.password,
+            ut.age,
+            ut.create_dt,
+            ut.update_dt,
+
+            urt.user_role_id,
+            urt.user_id,
+            urt.role_id,
+            urt.create_dt,
+            urt.create_dt,
+
+            rt.role_id,
+            rt.role_name,
+            rt.role_name_kor,
+
+            sjt.stdt_jrnl_id,
+            sjt.user_id,
+            sjt.jrnl_content,
+            sjt.create_dt,
+            sjt.update_dt,
+
+            sct.stdt_cls_id,
+            sct.user_id,
+            sct.cls_id,
+            sct.create_dt,
+            sct.update_dt,
+
+            ct.cls_id,
+            ct.cls_name,
+            ct.cls_dscpt
+        from
+            user_tb as ut
+
+        left outer join
+            user_role_tb as urt on (urt.user_id = ut.user_id)
+        left outer join
+            role_tb as rt on (rt.role_id = urt.role_id)
+        left outer join
+            stdt_jrnl_tb as sjt on (sjt.user_id = ut.user_id)
+        left outer join
+            stdt_cls_tb as sct on (sct.user_id = ut.user_id)
+        left outer join
+            cls_tb as ct on (ct.cls_id = sct.cls_id);
+    </select>
+    <update id="updatePassword">
+        update
+            user_tb
+        set
+            password = #{password},
+            update_dt = now()
+        where
+            user_id = #{userId};
+    </update>
+    <delete id="removeUser">
+        delete from
+            user_tb
+        where
+            user_id = #{userId};
+    </delete>
+</mapper>
